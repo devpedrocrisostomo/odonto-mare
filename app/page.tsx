@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { DemoBar, DemoFoot } from '@/components/DemoBar';
-import { Chat, Check } from '@/components/Icons';
-import { exemplo, waDemo } from '@/lib/exemplos';
+import { Check } from '@/components/Icons';
+import { exemplo, COMPRAR_PAGINA } from '@/lib/exemplos';
 import './style.css';
 
 const font = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--f-odo', display: 'swap' });
 const ex = exemplo('clinica-odontologica');
-const wa = waDemo(ex.nicheMsg);
 
 export const metadata: Metadata = {
   title: 'Exemplo: página de vendas para clínica odontológica | PC Pages',
@@ -56,7 +55,7 @@ export default function OdontoMare() {
     <header className="odo-top"><div className="odo-wrap odo-top-in">
       <span className="odo-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18c4-6 8-6 13 0s9 6 13 0" /><path d="M3 24c4-6 8-6 13 0s9 6 13 0" /></svg>Odonto Maré</span>
       <nav aria-label="Seções"><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
-      <a className="odo-btn odo-btn-sm" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-odonto-topo">Agendar</a>
+      <a className="odo-btn odo-btn-sm" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-odonto-topo">Agendar</a>
     </div></header>
 
     <main>
@@ -65,7 +64,7 @@ export default function OdontoMare() {
           <p className="odo-kicker">Clínica odontológica na Aldeota, Fortaleza</p>
           <h1>Volte a sorrir sem esconder os dentes nas fotos.</h1>
           <p className="odo-lead">Implantes, lentes de contato dental e clareamento, com avaliação completa e plano de tratamento por escrito antes de qualquer decisão.</p>
-          <a className="odo-btn" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-odonto-hero"><Chat size={20} /> Agendar minha avaliação</a>
+          <a className="odo-btn" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-odonto-hero">Agendar minha avaliação</a>
           <ul className="odo-chips"><li><Check size={16} /> Raio-X digital na clínica</li><li><Check size={16} /> Parcelamento no cartão</li><li><Check size={16} /> Estacionamento</li></ul>
         </div>
         <div className="odo-art" aria-hidden="true">
@@ -119,11 +118,10 @@ export default function OdontoMare() {
           <h2>Seu novo sorriso começa com uma conversa.</h2>
           <p>Segunda a sexta, das 8h às 19h. Sábado, das 8h às 12h.</p>
         </div>
-        <a className="odo-btn odo-btn-light" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-odonto-final"><Chat size={20} /> Agendar no WhatsApp</a>
+        <a className="odo-btn odo-btn-light" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-odonto-final">Agendar minha avaliação</a>
       </div></section>
     </main>
 
     <DemoFoot ex={ex} />
-    <a className="odo-float-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label="Agendar no WhatsApp" data-track="whatsapp-exemplo-odonto-flutuante"><Chat size={28} /></a>
   </div>;
 }
